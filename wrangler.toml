@@ -1,0 +1,23 @@
+name = "code-review-bot"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "code-review-db"
+database_id = "your-database-id"  # Replace after running: npx wrangler d1 create code-review-db
+
+# Workers AI (free tier: 10,000 neurons/day)
+[ai]
+binding = "AI"
+
+# Secrets (set via wrangler secret put)
+# GITHUB_APP_ID - Your GitHub App ID
+# GITHUB_PRIVATE_KEY - GitHub App private key (PEM format)
+# GITHUB_WEBHOOK_SECRET - Webhook secret for signature verification
+# OPENAI_API_KEY - (Optional) For OpenAI fallback
+
+[vars]
+ENVIRONMENT = "development"
